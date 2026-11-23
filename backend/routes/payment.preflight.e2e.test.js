@@ -125,7 +125,7 @@ async function orderStatus(orderId) {
 /** Step 1 of every chain: a real internal order, created over HTTP. */
 async function createOrder() {
   const res = await postJson("/api/orders", {
-    items: [{ id: "website-redesign-mini", qty: 1 }],
+    items: [{ id: "technical-website-audit", qty: 1 }],
     buyer: {
       firstName: "Asha", lastName: "Rao",
       email: "asha@example.com", phone: "9876543210",

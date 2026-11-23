@@ -4,14 +4,6 @@
 export const products = [
   // ---- Service packages ----
   {
-    id: "website-redesign-mini",
-    type: "service",
-    title: "Website Redesign Mini",
-    blurb:
-      "A modern, clean refresh that improves visual appeal, mobile responsiveness, and overall user experience.",
-    price: 1,
-  },
-  {
     id: "technical-website-audit",
     type: "service",
     title: "Technical Website Audit",
