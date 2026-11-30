@@ -13,10 +13,6 @@ export const TYPE_LABEL = { service: "Service", ebook: "Ebook" };
 export const inr = (n) => `₹${n.toLocaleString("en-IN")}`;
 
 export const DETAILS = {
-  "website-redesign-mini": {
-    covers: ["A modern, clean visual refresh", "Mobile responsiveness", "Overall user experience"],
-    use: "For an existing website that looks dated or is awkward to use on a phone and needs a refresh, not a rebuild from scratch.",
-  },
   "technical-website-audit": {
     covers: ["Performance", "SEO", "Security", "Usability"],
     use: "For site owners who want to know what is holding their website back before deciding what to fix. The audit surfaces issues and points to improvements in site health.",
