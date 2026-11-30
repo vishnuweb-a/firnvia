@@ -14,6 +14,8 @@ export const ROUTE_SEO = {
   "/terms-and-conditions": ["Terms & Conditions — Firvanra", "The terms that apply when you use the Firvanra website and buy services or digital products."],
   "/shipping-and-delivery-policy": ["Shipping & Delivery Policy — Firvanra", "How Firvanra delivers services and ebooks. We sell digital services and products only, so nothing is physically shipped."],
   "/refund-and-cancellation-policy": ["Refund & Cancellation Policy — Firvanra", "How order cancellations, refunds and payment problems are handled for Firvanra services and digital products."],
+  "/demo/digital-security-ebook": ["Digital Security & Anti-Fraud Ebook — Product Demo — Firvanra", "Watch a short demo of the Digital Security & Anti-Fraud Ebook from Firvanra."],
+  "/demo/technical-website-audit": ["Technical Website Audit — Product Demo — Firvanra", "Watch a short demo of the Technical Website Audit service from Firvanra."],
 };
 
 const head = (selector) => document.head.querySelector(selector);

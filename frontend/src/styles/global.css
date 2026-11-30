@@ -290,6 +290,15 @@ h2.section-title { font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 800; ma
 .product h3 a:hover { color: var(--accent-deep); text-decoration: underline; }
 .card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .card-actions .btn { padding: 11px 18px; font-size: 0.9rem; }
+.demo-link {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-top: 6px;
+  font-family: var(--display); font-weight: 600; font-size: 0.88rem; color: var(--muted); transition: color 0.18s;
+}
+.demo-link svg { color: var(--accent-deep); transition: transform 0.18s; }
+.demo-link:hover { color: var(--ink); }
+.demo-link:hover svg { transform: scale(1.12); }
+.demo-video { display: block; width: 100%; height: auto; max-height: 80vh; border-radius: var(--radius); background: var(--ink); box-shadow: var(--shadow); }
+.demo-back { margin-top: 24px; }
 .shop-bar { display: flex; gap: 16px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip { font: inherit; font-weight: 600; font-size: 0.9rem; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }

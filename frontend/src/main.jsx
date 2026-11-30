@@ -18,6 +18,7 @@ import RefundAndCancellationPolicy from "./pages/RefundAndCancellationPolicy.jsx
 import ShippingAndDeliveryPolicy from "./pages/ShippingAndDeliveryPolicy.jsx";
 import DataNotice from "./pages/DataNotice.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import Demo from "./pages/Demo.jsx";
 import "./styles/global.css";
 
 // Scroll to the #anchor if present, otherwise to the top, on every navigation.
@@ -51,6 +52,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <Route path="/refund-and-cancellation-policy" element={<RefundAndCancellationPolicy />} />
           <Route path="/shipping-and-delivery-policy" element={<ShippingAndDeliveryPolicy />} />
           <Route path="/privacy-policy" element={<DataNotice />} />
+          <Route path="/demo/:slug" element={<Demo />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
