@@ -39,13 +39,12 @@ const fieldsOf = (form) =>
   Object.fromEntries(form.children.map((i) => [i.name, i.value]));
 
 // ── Provider catalogue ─────────────────────────────────────────────────────
-test("AirPay, AirPay 2, SabPaisa and PayU options are all offered", () => {
+test("AirPay, AirPay 2 and SabPaisa are offered; PayU is hidden", () => {
   const ids = PAYMENT_PROVIDERS.map((p) => p.id);
-  assert.deepEqual(ids, ["airpay", "airpay_2", "sabpaisa", "payu"]);
+  assert.deepEqual(ids, ["airpay", "airpay_2", "sabpaisa"]);
   assert.equal(providerName("airpay"), "AirPay");
   assert.equal(providerName("airpay_2"), "AirPay 2");
   assert.equal(providerName("sabpaisa"), "SabPaisa");
-  assert.equal(providerName("payu"), "PayU");
 });
 
 test("default provider is AirPay", () => {
@@ -54,7 +53,6 @@ test("default provider is AirPay", () => {
 
 test("provider validation rejects unknown ids", () => {
   assert.ok(isValidProvider("sabpaisa"));
-  assert.ok(isValidProvider("payu"));
   assert.ok(!isValidProvider("stripe"));
 });
 

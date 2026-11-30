@@ -7,7 +7,8 @@ export const PAYMENT_PROVIDERS = [
   { id: "airpay", name: "AirPay", blurb: "Secure hosted checkout" },
   { id: "airpay_2", name: "AirPay 2", blurb: "Secure hosted checkout" },
   { id: "sabpaisa", name: "SabPaisa", blurb: "UPI, cards and net banking" },
-  { id: "payu", name: "PayU", blurb: "UPI, cards and net banking" },
+  // Hidden from checkout for now; uncomment to offer PayU again.
+  // { id: "payu", name: "PayU", blurb: "UPI, cards and net banking" },
 ];
 
 // Offered only when the backend reports it available (flag + config).
@@ -18,9 +19,12 @@ export const ISGPAY_PROVIDER = { id: "isgpay", name: "ISGPay (UAT)", blurb: "UPI
 export const isgpayProvider = (env) => (env === "production" ? { ...ISGPAY_PROVIDER, name: "ISGPay" } : ISGPAY_PROVIDER);
 
 /** Providers to show at checkout. */
-export const checkoutProviders = ({ hdfcEnabled = false, isgpayEnabled = false, isgpayEnv } = {}) => {
-  if (!hdfcEnabled && !isgpayEnabled) return PAYMENT_PROVIDERS;
-  return [...PAYMENT_PROVIDERS, ...(hdfcEnabled ? [HDFC_UPI_PROVIDER] : []), ...(isgpayEnabled ? [isgpayProvider(isgpayEnv)] : [])];
+// ISGPay is hidden from checkout for now; restore the commented lines to offer it again.
+export const checkoutProviders = ({ hdfcEnabled = false /* , isgpayEnabled = false, isgpayEnv */ } = {}) => {
+  if (!hdfcEnabled) return PAYMENT_PROVIDERS;
+  return [...PAYMENT_PROVIDERS, HDFC_UPI_PROVIDER];
+  // if (!hdfcEnabled && !isgpayEnabled) return PAYMENT_PROVIDERS;
+  // return [...PAYMENT_PROVIDERS, ...(hdfcEnabled ? [HDFC_UPI_PROVIDER] : []), ...(isgpayEnabled ? [isgpayProvider(isgpayEnv)] : [])];
 };
 
 export const DEFAULT_PAYMENT_PROVIDER = "airpay";

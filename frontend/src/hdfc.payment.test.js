@@ -7,10 +7,10 @@ import {
 } from "./utils/payment.js";
 
 test("HDFC hidden unless the backend reports it enabled", () => {
-  assert.deepEqual(checkoutProviders().map((p) => p.id), ["airpay", "airpay_2", "sabpaisa", "payu"]);
+  assert.deepEqual(checkoutProviders().map((p) => p.id), ["airpay", "airpay_2", "sabpaisa"]);
   assert.deepEqual(checkoutProviders({ hdfcEnabled: false }), PAYMENT_PROVIDERS);
   assert.deepEqual(checkoutProviders({ hdfcEnabled: true }).map((p) => p.id),
-    ["airpay", "airpay_2", "sabpaisa", "payu", "hdfc"]);
+    ["airpay", "airpay_2", "sabpaisa", "hdfc"]);
 });
 
 test("HDFC option label and existing default preserved", () => {

@@ -6,13 +6,11 @@ import {
   checkoutProviders, handleCheckoutResult, isValidProvider, providerName, submitHostedPaymentForm,
 } from "./utils/payment.js";
 
-test("ISGPay hidden unless the backend reports it enabled; others unchanged", () => {
+test("ISGPay hidden from checkout even when the backend reports it enabled", () => {
   assert.deepEqual(checkoutProviders(), PAYMENT_PROVIDERS);
-  assert.deepEqual(checkoutProviders({ isgpayEnabled: false }), PAYMENT_PROVIDERS);
-  assert.deepEqual(checkoutProviders({ isgpayEnabled: true }).map((p) => p.id),
-    ["airpay", "airpay_2", "sabpaisa", "payu", "isgpay"]);
+  assert.deepEqual(checkoutProviders({ isgpayEnabled: true }), PAYMENT_PROVIDERS);
   assert.deepEqual(checkoutProviders({ hdfcEnabled: true, isgpayEnabled: true }).map((p) => p.id),
-    ["airpay", "airpay_2", "sabpaisa", "payu", "hdfc", "isgpay"]);
+    ["airpay", "airpay_2", "sabpaisa", "hdfc"]);
 });
 
 test("ISGPay label, id and unchanged default", () => {
@@ -55,9 +53,5 @@ test("ISGPay form: target=_top like the kit's pgredirect.ejs; inputs carry value
 test("checkout label is environment-specific: ISGPay in production, ISGPay (UAT) otherwise", () => {
   assert.equal(isgpayProvider("production").name, "ISGPay");
   assert.equal(providerName("isgpay", "production"), "ISGPay");
-  assert.equal(checkoutProviders({ isgpayEnabled: true, isgpayEnv: "production" }).at(-1).name, "ISGPay");
-  for (const env of ["uat", undefined]) {
-    assert.equal(providerName("isgpay", env), "ISGPay (UAT)");
-    assert.equal(checkoutProviders({ isgpayEnabled: true, isgpayEnv: env }).at(-1).name, "ISGPay (UAT)");
-  }
+  for (const env of ["uat", undefined]) assert.equal(providerName("isgpay", env), "ISGPay (UAT)");
 });
