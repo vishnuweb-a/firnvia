@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import App from "../App.jsx";
 import Hero from "../components/Hero.jsx";
 import Services from "../components/Services.jsx";
+import OurWorkShowcase from "../components/OurWorkShowcase.jsx";
 import EbookShop from "../components/EbookShop.jsx";
 import MicroServices from "../components/MicroServices.jsx";
 import Contact from "../components/Contact.jsx";
@@ -24,6 +25,7 @@ export default function Home() {
         <main>
           <Hero />
           <Services services={services} onAdded={openCart} />
+          <OurWorkShowcase products={products} />
           <EbookShop ebooks={ebooks} onAdded={openCart} />
           <MicroServices />
           <Contact />
